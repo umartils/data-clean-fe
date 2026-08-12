@@ -1,14 +1,15 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  output: "standalone",
-  async rewrites() {
+  async redirects() {
     return [
       {
-        source: "/api/:path*",
-        destination: `${process.env.NEXT_PUBLIC_API_URL || "http://backend:8000"}/api/:path*`,
+        source: "/:path*",
+        destination: "https://mn-tools.vercel.app/:path*",
+        permanent: true,
       },
     ];
   },
 };
 
 module.exports = nextConfig;
+
